@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="mx-auto max-w-7xl p-6">
+      <header class="mb-6 rounded-2xl border border-slate-700 bg-slate-900/70 p-5 shadow-xl shadow-slate-900/40">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Download Hub</h1>
+            <p class="text-sm text-slate-400">App-style file catalog with guest sharing and admin controls.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="guestLinkBtn" class="rounded-lg bg-indigo-500 px-3 py-2 text-sm font-medium hover:bg-indigo-400">Copy Guest Link</button>
+            <button id="logoutBtn" class="hidden rounded-lg bg-slate-700 px-3 py-2 text-sm font-medium hover:bg-slate-600">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <section id="loginCard" class="mb-6 rounded-2xl border border-slate-700 bg-slate-900 p-5">
+        <h2 class="mb-4 text-lg font-semibold">Admin Login</h2>
+        <div class="grid gap-3 md:grid-cols-3">
+          <input id="usernameInput" class="rounded-lg border border-slate-700 bg-slate-950 p-2" placeholder="Username" />
+          <input id="passwordInput" class="rounded-lg border border-slate-700 bg-slate-950 p-2" placeholder="Password" type="password" />
+          <button id="loginBtn" class="rounded-lg bg-emerald-500 px-3 py-2 font-medium hover:bg-emerald-400">Login</button>
+        </div>
+        <p class="mt-2 text-xs text-slate-400">Default credentials: admin / admin123</p>
+        <p id="loginMsg" class="mt-2 text-sm"></p>
+      </section>
+
+      <section class="grid gap-6 lg:grid-cols-3">
+        <div class="lg:col-span-1 rounded-2xl border border-slate-700 bg-slate-900 p-5">
+          <h2 class="mb-4 text-lg font-semibold">Create Item</h2>
+          <div id="adminControls" class="space-y-3">
+            <select id="itemType" class="w-full rounded-lg border border-slate-700 bg-slate-950 p-2">
+              <option value="folder">Folder</option>
+              <option value="file">File</option>
+            </select>
+            <input id="parentId" class="w-full rounded-lg border border-slate-700 bg-slate-950 p-2" placeholder="Parent folder ID (optional)" />
+            <input id="nameInput" class="w-full rounded-lg border border-slate-700 bg-slate-950 p-2" placeholder="Display name" />
+            <input id="urlInput" class="w-full rounded-lg border border-slate-700 bg-slate-950 p-2" placeholder="Direct download URL (file only)" />
+            <input id="md5Input" class="w-full rounded-lg border border-slate-700 bg-slate-950 p-2" placeholder="MD5 (file only)" />
+            <input id="shaInput" class="w-full rounded-lg border border-slate-700 bg-slate-950 p-2" placeholder="SHA256 (file only)" />
+            <label class="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" id="publicInput" class="h-4 w-4"/> Show in guest mode</label>
+            <button id="createBtn" class="w-full rounded-lg bg-cyan-500 px-3 py-2 font-medium hover:bg-cyan-400">Create</button>
+            <p id="createMsg" class="text-sm"></p>
+          </div>
+          <p id="guestModeMsg" class="hidden text-sm text-amber-300">Guest mode is active. Login required to edit content.</p>
+        </div>
+
+        <div class="lg:col-span-2 rounded-2xl border border-slate-700 bg-slate-900 p-5">
+          <h2 class="mb-4 text-lg font-semibold">Files & Folders</h2>
+          <div id="tree" class="space-y-3"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
